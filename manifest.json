@@ -1,0 +1,16 @@
+{
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "网申填表助手"
+  },
+  "description": "本地保存一份简历资料，一键填充校招/社招网申表单。资料只存本机，不自动提交，不处理验证码。",
+  "manifest_version": 3,
+  "name": "网申填表助手",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "short_name": "网申填表助手",
+  "version": "1.0.0"
+}

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>演示表单 · 网申填表助手</title>
+  <style>
+    body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; max-width: 640px; margin: 32px auto; padding: 0 16px; color: #1f2430; }
+    h1 { font-size: 20px; }
+    .note { background: #eef3ff; border: 1px solid #c9d8ff; border-radius: 8px; padding: 10px 14px; font-size: 13px; line-height: 1.7; }
+    .form-item { margin: 14px 0; }
+    label { display: block; font-size: 13px; margin-bottom: 5px; }
+    .inline label { display: inline-block; margin-right: 16px; }
+    input[type="text"], input[type="tel"], input[type="email"], input[type="date"], input[type="month"], select, textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid #d4d8e2; border-radius: 7px; font-size: 14px; box-sizing: border-box;
+    }
+    textarea { min-height: 70px; }
+    button { padding: 10px 22px; border: 0; border-radius: 8px; background: #2f62f0; color: #fff; font-size: 14px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>演示表单（模拟校招网申）</h1>
+  <p class="note">
+    用法：先在扩展弹窗里填好资料并保存，再回到本页点「一键填当前页面」，
+    看看能自动填上多少项。紧急联系人、验证码、密码字段应保持空白——这是故意不填的。
+    本页仅供本地测试，不会提交到任何地方。
+  </p>
+
+  <form id="demoForm">
+    <div class="form-item">
+      <label for="f-name">姓名 *</label>
+      <input id="f-name" name="fullName" type="text" placeholder="请输入真实姓名">
+    </div>
+
+    <div class="form-item inline">
+      <label>性别 *</label>
+      <label><input type="radio" name="gender" value="男"> 男</label>
+      <label><input type="radio" name="gender" value="女"> 女</label>
+    </div>
+
+    <div class="form-item">
+      <label for="f-birth">出生日期</label>
+      <input id="f-birth" name="birthDate" type="date">
+    </div>
+
+    <div class="form-item">
+      <label for="f-phone">手机号码 *</label>
+      <input id="f-phone" name="mobile" type="tel" placeholder="11位手机号">
+    </div>
+
+    <div class="form-item">
+      <label for="f-email">电子邮箱 *</label>
+      <input id="f-email" name="email" type="email" placeholder="用于接收通知">
+    </div>
+
+    <div class="form-item">
+      <label for="f-wechat">微信号</label>
+      <input id="f-wechat" name="wechat" type="text">
+    </div>
+
+    <div class="form-item">
+      <label for="f-political">政治面貌</label>
+      <select id="f-political" name="politicalStatus">
+        <option value="">请选择</option>
+        <option>群众</option>
+        <option>共青团员</option>
+        <option>中共预备党员</option>
+        <option>中共党员</option>
+      </select>
+    </div>
+
+    <div class="form-item">
+      <label for="f-city">现居城市</label>
+      <input id="f-city" name="currentCity" type="text">
+    </div>
+
+    <div class="form-item">
+      <label for="f-hometown">籍贯</label>
+      <input id="f-hometown" name="hometown" type="text">
+    </div>
+
+    <div class="form-item">
+      <label for="f-address">通讯地址</label>
+      <input id="f-address" name="address" type="text">
+    </div>
+
+    <div class="form-item">
+      <label for="f-school">毕业院校 *</label>
+      <input id="f-school" name="school" type="text" placeholder="学校全称">
+    </div>
+
+    <div class="form-item">
+      <label for="f-major">专业 *</label>
+      <input id="f-major" name="major" type="text">
+    </div>
+
+    <div class="form-item">
+      <label for="f-degree">最高学历 *</label>
+      <select id="f-degree" name="degree">
+        <option value="">请选择</option>
+        <option>高中</option>
+        <option>大专</option>
+        <option>本科</option>
+        <option>硕士</option>
+        <option>博士</option>
+      </select>
+    </div>
+
+    <div class="form-item">
+      <label for="f-enroll">入学时间</label>
+      <input id="f-enroll" name="enrollmentDate" type="month">
+    </div>
+
+    <div class="form-item">
+      <label for="f-grad">毕业时间 *</label>
+      <input id="f-grad" name="graduationDate" type="month">
+    </div>
+
+    <div class="form-item">
+      <label for="f-gpa">绩点</label>
+      <input id="f-gpa" name="gpa" type="text" placeholder="例如 3.5/4.0">
+    </div>
+
+    <div class="form-item">
+      <label for="f-english">英语水平</label>
+      <input id="f-english" name="englishLevel" type="text" placeholder="例如 CET-6">
+    </div>
+
+    <div class="form-item">
+      <label for="f-job">意向岗位</label>
+      <input id="f-job" name="jobIntention" type="text">
+    </div>
+
+    <div class="form-item">
+      <label for="f-expect-city">期望工作城市</label>
+      <input id="f-expect-city" name="expectedCity" type="text">
+    </div>
+
+    <div class="form-item">
+      <label for="f-available">可到岗时间</label>
+      <input id="f-available" name="availableDate" type="text">
+    </div>
+
+    <div class="form-item">
+      <label for="f-skills">技能特长</label>
+      <textarea id="f-skills" name="skills"></textarea>
+    </div>
+
+    <div class="form-item">
+      <label for="f-intern">实习经历</label>
+      <textarea id="f-intern" name="internshipExperience"></textarea>
+    </div>
+
+    <div class="form-item">
+      <label for="f-project">项目经历</label>
+      <textarea id="f-project" name="projectExperience"></textarea>
+    </div>
+
+    <div class="form-item">
+      <label for="f-awards">获奖情况</label>
+      <textarea id="f-awards" name="awards"></textarea>
+    </div>
+
+    <div class="form-item">
+      <label for="f-intro">自我评价</label>
+      <textarea id="f-intro" name="selfIntro"></textarea>
+    </div>
+
+    <div class="form-item">
+      <label for="f-github">GitHub 主页</label>
+      <input id="f-github" name="github" type="text" placeholder="https://github.com/your-name">
+    </div>
+
+    <hr>
+    <p>以下字段扩展<strong>不会</strong>填（应保持空白）：</p>
+
+    <div class="form-item">
+      <label for="f-emergency">紧急联系人姓名</label>
+      <input id="f-emergency" name="emergencyName" type="text">
+    </div>
+
+    <div class="form-item">
+      <label for="f-emergency-phone">紧急联系人电话</label>
+      <input id="f-emergency-phone" name="emergencyPhone" type="tel">
+    </div>
+
+    <div class="form-item">
+      <label for="f-captcha">验证码</label>
+      <input id="f-captcha" name="captcha" type="text">
+    </div>
+
+    <div class="form-item">
+      <label for="f-password">登录密码</label>
+      <input id="f-password" name="password" type="password">
+    </div>
+
+    <button type="submit">提交（演示按钮，不会真的提交）</button>
+  </form>
+
+  <script>
+    document.getElementById('demoForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      alert('这是演示表单，没有提交到任何地方。');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local profile exports contain personal resume data - never commit them
+job-application-autofill-profile.json
+*profile*.json
+*.local.json
+
+# Packaging
+*.zip
+*.crx
+*.pem
+node_modules/
