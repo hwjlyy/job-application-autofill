@@ -258,7 +258,9 @@ return;
 
 var key = matchKey(descriptor);
 if (!key) {
-if (descriptor.trim()) {
+// Skip-listed fields (emergency contact, captcha, ...) must never be
+// offered to the optional AI mapping either: "never fill" means never.
+if (descriptor.trim() && !shouldSkip(descriptor)) {
 unmatched.push({ index: unmatched.length, label: descriptor.trim().slice(0, 80), el: el});
 }
 return;
@@ -281,7 +283,8 @@ function fillMapped(profile, mapping) {
 var filled = 0;
 (mapping || []).forEach(function (item) {
 var target = lastUnmatched[item.index];
-if (target && profile[item.key] && fillElement(target.el, profile[item.key])) {
+if (target && !shouldSkip(descriptorFor(target.el)) &&
+profile[item.key] && fillElement(target.el, profile[item.key])) {
 filled++;
 }
 });
